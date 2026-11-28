@@ -1,12 +1,16 @@
 ; display
-;
 
 clrs:
-    mov byte [ebx], 0x2007
+    mov ebx, 0xB8000
+    mov ecx, 2000
+
+.slp:
+    mov byte [ebx], 0x20
+    mov byte [ebx + 1], 0x07
     add ebx, 2
     dec ecx
-    jnz 1
+    jnz .slp
 
     mov ebx, 0xB8000
     mov ecx, 0
-    jmp stackpos
+    ret
