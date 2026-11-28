@@ -1,3 +1,9 @@
+# I added
+Dockerfile
+*.iso
+build/
+iso/
+
 # Prerequisites
 *.d
 
