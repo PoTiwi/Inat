@@ -23,6 +23,14 @@ gdt_desc:
 ; include containers
 %include "u1.asm"
 %include "u2.asm"
+%include "cil.asm"
+
+section .bss:
+    uib resb 2
+
+    kal times 256 db 0
+    kac resb 256
+section .text
 
 a:
     mov ax, 0x10
@@ -33,16 +41,15 @@ a:
     call clrs
 
 main:
-    mov byte [ebx], 0x41
-    add ebx, 2
-    mov byte [ebx], 0x42
-    call sig
-    add ebx, 2
-    mov byte [ebx], 0x44
+    call key
+    call key
+    call key
+
+    jmp hng
 
 hng:
     hlt
     jmp hng
 
-times 510 - ($ - $$) db 0
+times 510- ($ - $$) db 0
 dw 0xaa55
