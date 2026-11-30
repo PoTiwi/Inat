@@ -1,5 +1,4 @@
 [org 0x7c00]
-
 [bits 16]
 
     cli
@@ -20,17 +19,6 @@ gdt_desc:
     dd gdt
 
 [bits 32]
-; include containers
-%include "./src/u1.asm"
-%include "./src/u2.asm"
-%include "./src/cil.asm"
-
-section .bss:
-    uib resb 2
-
-    kal times 256 db 0
-    kac resb 256
-section .text
 
 a:
     mov ax, 0x10
@@ -45,11 +33,27 @@ main:
     call key
     call key
 
+    add ebx, 16
+    mov byte [ebx], 'E'
+    add ebx, 2
+    mov byte [ebx], 'W'
+    add ebx, 2
+    mov byte [ebx], 'R'
+
     jmp hng
 
 hng:
     hlt
     jmp hng
 
-times 510- ($ - $$) db 0
+uib db 2
+kal times 256 db 0
+kac dd 256
+
+; include containers
+%include "./src/u1.asm"
+%include "./src/u2.asm"
+%include "./src/cil.asm"
+
+times 514- ($ - $$) db 0
 dw 0xaa55

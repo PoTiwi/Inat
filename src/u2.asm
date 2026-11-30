@@ -12,7 +12,7 @@ key: ; signalize for input detection
     cmp al, 0x30 ; B
     je EB
 
-    cmp al, 0x0E ; Enter
+    cmp al, 0x2E ; Enter
     je EEN
 
     jmp key
@@ -36,6 +36,7 @@ EB:
 EEN:
     call cil_chk
     mov dword [kal], 0
+    mov dword [kac], 0
     ;xor al, al
     ret
 
