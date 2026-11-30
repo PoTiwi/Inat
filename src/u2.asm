@@ -1,9 +1,10 @@
 ; user interaction
 
 key: ; signalize for input detection
-    in al, 0x60 ; keyboard port
+    in al, 0x64 ; keyboard port
     test al, 1
     jz key
+    in al, 0x60
 
     cmp al, 0x1E ; A
     je EA
@@ -11,7 +12,7 @@ key: ; signalize for input detection
     cmp al, 0x30 ; B
     je EB
 
-    cmp al, 0x1C ; Enter
+    cmp al, 0x0E ; Enter
     je EEN
 
     jmp key
@@ -21,7 +22,7 @@ EA:
     mov byte [uib], 0x41
     mov byte [ebx], 0x41
     call append
-    xor al, al
+    ;xor al, al
     ret
 
 EB:
@@ -29,19 +30,20 @@ EB:
     mov byte [uib], 0x42
     mov byte [ebx], 0x42
     call append
-    xor al, al
+    ;xor al, al
     ret
 
 EEN:
     call cil_chk
-    xor al, al
+    mov dword [kal], 0
+    ;xor al, al
     ret
 
 append:
     mov esi, [kac]
     mov al, [uib]
     mov [kal + esi], al
-    add dword [kac], 2
+    inc dword [kac]
 
-    xor al, al
+    ;xor al, al
     ret

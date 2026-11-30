@@ -21,9 +21,9 @@ gdt_desc:
 
 [bits 32]
 ; include containers
-%include "u1.asm"
-%include "u2.asm"
-%include "cil.asm"
+%include "./src/u1.asm"
+%include "./src/u2.asm"
+%include "./src/cil.asm"
 
 section .bss:
     uib resb 2
