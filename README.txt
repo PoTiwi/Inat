@@ -9,3 +9,5 @@ What it has:
     * idk
 
 When using the Knit's source, be aware it's written in x86 Assembly.
+
+(Current version is unable to compile and boot, fixing that soon)
