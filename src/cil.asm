@@ -3,11 +3,11 @@
 ; check for specified tokens
 cil_chk:
     mov al, [kal]
-    cmp al, 0x42
+    cmp al, 1
     jne .ex
 
     mov al, [kal+1]
-    cmp al, 0x43
+    cmp al, 2
     je ABC
 
 .ex:

@@ -19,7 +19,7 @@ key: ; signalize for input detection
 
 EA:
     add ebx, 2
-    mov byte [uib], 0x41
+    mov byte [uib], 1
     mov byte [ebx], 0x41
     call append
     ;xor al, al
@@ -27,7 +27,7 @@ EA:
 
 EB:
     add ebx, 2
-    mov byte [uib], 0x42
+    mov byte [uib], 2
     mov byte [ebx], 0x42
     call append
     ;xor al, al
