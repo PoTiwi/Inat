@@ -33,13 +33,6 @@ main:
     call key
     call key
 
-    add ebx, 16
-    mov byte [ebx], 'E'
-    add ebx, 2
-    mov byte [ebx], 'W'
-    add ebx, 2
-    mov byte [ebx], 'R'
-
     jmp hng
 
 hng:
@@ -49,6 +42,7 @@ hng:
 uib db 2
 kal times 128 db 0
 kac dd 0
+_os_pencil_general_buf dd 0
 
 ; include containers
 %include "./src/u1.asm"

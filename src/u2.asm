@@ -19,8 +19,8 @@ key: ; signalize for input detection
 
 EA:
     add ebx, 2
-    mov byte [uib], 0x41
-    mov byte [ebx], 0x41
+    mov [uib], 0x41
+    ; mov byte [ebx], 0x41 - idk
     call append
     ;xor al, al
     ret
@@ -28,16 +28,26 @@ EA:
 EB:
     add ebx, 2
     mov [uib], 0x42
-    mov byte [ebx], 0x42
+    ; mov byte [ebx], 0x42 - idk
     call append
     ;xor al, al
     ret
 
 EEN:
-    call cil_chk
+    mov dl, 1
+    cmp dl, 1
+    je .m_cil_send
+    call .m_cil_send
+
     mov dword [kal], 0
     mov dword [kac], 0
     ;xor al, al
+    ret
+.m_cil_send:
+    mov dl, 0
+    call cil_chk
+    mov dword [kal], 0
+    mov dword [kac], 0
     ret
 
 append:
