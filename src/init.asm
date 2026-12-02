@@ -30,18 +30,22 @@ a:
 
 main:
     cmp dword [icnt], 0
-    je continue
+    jne continue
+
     mov dword [icnt], 1
 
-.input
+maininput:
     call key
-    jmp .input
+    jmp maininput
 continue:
+    call endl
+
     mov byte [ebx], '#'
     add ebx, 2
     mov byte [ebx], ' '
 
-    jmp main
+    cmp dword [icnt], 1
+    jmp maininput
 
 hng:
     hlt
@@ -51,6 +55,9 @@ uib db 2
 kal times 128 db 0 ; character input list
 kac dd 0 ; character counter (amount of characters inputted)
 icnt dd 0 ; counter if # should print
+
+printf_cnt dd 0 ; used to print the content from this
+global_column dd 0 ; stores the current column
 
 ; include containers
 %include "./src/u1.asm"

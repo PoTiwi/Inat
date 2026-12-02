@@ -1,8 +1,22 @@
 ; output stuff
 
+printf:
+    mov al, [printf_cnt]
+    mov [ebx], al
+    add ebx, 2
+    inc dword [global_column]
+    call endl
+    ret
+
+disincluded_endl_printf:
+    mov al, [printf_cnt]
+    mov [ebx], al
+    add ebx, 2
+    inc dword [global_column]
+    ret
+
 endl:
-    mov [ebx + 5], 0 ; by 5 cause the VGA address is 5 bits long
-    add ebx, 156
+    add ebx, 160
     ret
 
 ctab:

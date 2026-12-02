@@ -19,21 +19,21 @@ key: ; signalize for input detection
 
 _A:
     add ebx, 2
-    mov [uib], 0x41
+    mov byte [uib], 0x41
     mov byte [ebx], 0x41
     call append
     ret
 
 _B:
     add ebx, 2
-    mov [uib], 0x42
+    mov byte [uib], 0x42
     mov byte [ebx], 0x42
     call append
     ret
 
 _ENT: ; dl is the mode
 ; 1 is the Pencil script
-    mov dl, 1
+    ; mov dl, 1
     cmp dl, 1
     je .m_cil_send
 
@@ -41,6 +41,7 @@ _ENT: ; dl is the mode
     mov dword [kac], 0
     jmp continue
     ; ret
+
 .m_cil_send:
     mov dl, 0
     call cil_init
