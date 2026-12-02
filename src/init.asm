@@ -47,13 +47,13 @@ hng:
     jmp hng
 
 uib db 2
-kal times 256 db 0
-kac dd 256
+kal times 128 db 0
+kac dd 0
 
 ; include containers
 %include "./src/u1.asm"
 %include "./src/u2.asm"
 %include "./src/cil.asm"
 
-times 514- ($ - $$) db 0
+times 510- ($ - $$) db 0
 dw 0xaa55
