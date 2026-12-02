@@ -29,10 +29,19 @@ a:
     call clrs
 
 main:
-    call ctab
-    mov byte [ebx], 'B'
+    cmp dword [icnt], 0
+    je continue
+    mov dword [icnt], 1
 
-    jmp hng
+.input
+    call key
+    jmp .input
+continue:
+    mov byte [ebx], '#'
+    add ebx, 2
+    mov byte [ebx], ' '
+
+    jmp main
 
 hng:
     hlt
@@ -41,7 +50,7 @@ hng:
 uib db 2
 kal times 128 db 0 ; character input list
 kac dd 0 ; character counter (amount of characters inputted)
-_os_pencil_general_buf dd 0
+icnt dd 0 ; counter if # should print
 
 ; include containers
 %include "./src/u1.asm"

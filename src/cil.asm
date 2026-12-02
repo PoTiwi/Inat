@@ -1,7 +1,7 @@
 ; Pencil scripting language on Knit - Bare ig
 
 ; Pencil Check
-cil_chk:
+cil_init:
     mov al, [kal]
     cmp al, 0x41
     jne .ex
