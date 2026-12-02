@@ -14,8 +14,3 @@ clrs:
     mov ebx, 0xB8000
     mov ecx, 0
     ret
-
-endl:
-    mov [ebx + 5], 0 ; by 5 cause the VGA address is 5 bits long
-    add ebx, 156
-    ret

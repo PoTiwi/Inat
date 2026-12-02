@@ -8,7 +8,7 @@ cil_chk:
 
     mov al, [kal+1]
     cmp al, 0x42
-    je endline
+    je puts
     ret
 
 .ex:

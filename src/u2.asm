@@ -7,41 +7,38 @@ key: ; signalize for input detection
     in al, 0x60
 
     cmp al, 0x1E ; A
-    je EA
+    je _A
 
     cmp al, 0x30 ; B
-    je EB
+    je _B
 
     cmp al, 0x2E ; Enter
-    je EEN
+    je _ENT
 
     jmp key
 
-EA:
+_A:
     add ebx, 2
     mov [uib], 0x41
     ; mov byte [ebx], 0x41 - idk
     call append
-    ;xor al, al
     ret
 
-EB:
+_B:
     add ebx, 2
     mov [uib], 0x42
     ; mov byte [ebx], 0x42 - idk
     call append
-    ;xor al, al
     ret
 
-EEN:
+_ENT: ; dl
     mov dl, 1
+
     cmp dl, 1
     je .m_cil_send
-    call .m_cil_send
 
     mov dword [kal], 0
     mov dword [kac], 0
-    ;xor al, al
     ret
 .m_cil_send:
     mov dl, 0
@@ -55,6 +52,4 @@ append:
     mov al, [uib]
     mov [kal + esi], al
     inc dword [kac]
-
-    ;xor al, al
     ret

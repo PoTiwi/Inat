@@ -29,9 +29,8 @@ a:
     call clrs
 
 main:
-    call key
-    call key
-    call key
+    call ctab
+    mov byte [ebx], 'B'
 
     jmp hng
 
@@ -40,13 +39,14 @@ hng:
     jmp hng
 
 uib db 2
-kal times 128 db 0
-kac dd 0
+kal times 128 db 0 ; character input list
+kac dd 0 ; character counter (amount of characters inputted)
 _os_pencil_general_buf dd 0
 
 ; include containers
 %include "./src/u1.asm"
 %include "./src/u2.asm"
+%include "./src/u3.asm"
 %include "./src/cil.asm"
 
 times 510- ($ - $$) db 0
