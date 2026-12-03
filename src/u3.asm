@@ -1,22 +1,20 @@
 ; output stuff
 
 printf:
-    mov al, [printf_cnt]
-    mov [ebx], al
-    add ebx, 2
-    inc dword [global_column]
     call endl
+    call disincluded_endl_printf
     ret
 
 disincluded_endl_printf:
-    mov al, [printf_cnt]
-    mov [ebx], al
+    mov byte [ebx], al
     add ebx, 2
-    inc dword [global_column]
+    add dword [global_column], 2
     ret
 
 endl:
     add ebx, 160
+    sub ebx, [global_column]
+    mov dword [global_column], 0
     ret
 
 ctab:

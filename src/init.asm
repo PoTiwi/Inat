@@ -1,14 +1,34 @@
 [org 0x7c00]
 [bits 16]
 
-    cli
+    mov [boot_drive], dl
+
     xor ax, ax
     mov ds, ax
+    mov es, ax
+    mov ss, ax
+    mov sp, 0x7c00
+
+    mov bx, _psk
+    mov ah, 0x02
+    mov al, 15
+    mov ch, 0
+    mov cl, 2
+    mov dh, 0
+    mov dl, [boot_drive]
+    int 0x13
+    jc disk_err
+
+    cli
     lgdt [gdt_desc]
     mov eax, cr0
     or eax, 1
     mov cr0, eax
     jmp 0x08:a
+
+disk_err:
+    hlt
+    jmp disk_err
 
 gdt:
     dq 0
@@ -18,21 +38,31 @@ gdt_desc:
     dw 23
     dd gdt
 
-[bits 32]
+boot_drive db 0
 
+[bits 32]
 a:
     mov ax, 0x10
     mov ds, ax
     mov es, ax
     mov ss, ax
     mov esp, 0x90000
+    jmp _psk ; das Process Start Kernel
+
+times 510 - ($ - $$) db 0
+dw 0xaa55
+
+_psk:
     call clrs
 
 main:
     cmp dword [icnt], 0
     jne continue
 
-    mov dword [icnt], 1
+    mov dword [icnt], 1 ; execute main
+
+    cmp dword [icnt], 2
+    je test_bs
 
 maininput:
     call key
@@ -52,7 +82,7 @@ hng:
     jmp hng
 
 uib db 2
-kal times 128 db 0 ; character input list
+kal times 64 db 0 ; character input list
 kac dd 0 ; character counter (amount of characters inputted)
 icnt dd 0 ; counter if # should print
 
@@ -63,7 +93,5 @@ global_column dd 0 ; stores the current column
 %include "./src/u1.asm"
 %include "./src/u2.asm"
 %include "./src/u3.asm"
+%include "./src/u4.asm"
 %include "./src/cil.asm"
-
-times 510- ($ - $$) db 0
-dw 0xaa55
