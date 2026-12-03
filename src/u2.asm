@@ -18,16 +18,16 @@ key: ; signalize for input detection
     jmp key
 
 _A:
-    add ebx, 2
     mov byte [uib], 0x41
-    mov byte [ebx], 0x41
+    mov al, 0x41
+    call disincluded_endl_printf
     call append
     ret
 
 _B:
-    add ebx, 2
     mov byte [uib], 0x42
-    mov byte [ebx], 0x42
+    mov al, 0x42
+    call disincluded_endl_printf
     call append
     ret
 

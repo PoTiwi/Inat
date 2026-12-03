@@ -1,4 +1,4 @@
-; display
+; display boot
 
 clrs:
     mov ebx, 0xB8000

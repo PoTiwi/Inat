@@ -56,23 +56,25 @@ _psk:
     call clrs
 
 main:
+    call _execute_on_os_begin
+    mov dword [icnt], 2 ; execute main
+
     cmp dword [icnt], 0
     jne continue
 
-    mov dword [icnt], 1 ; execute main
-
-    cmp dword [icnt], 2
+    cmp dword [icnt], 1
     je test_bs
 
 maininput:
     call key
     jmp maininput
 continue:
-    call endl
+    call execute_on_next_input
 
-    mov byte [ebx], '#'
-    add ebx, 2
-    mov byte [ebx], ' '
+    mov al, '#'
+    call single_char_printf
+    mov al, ' '
+    call disincluded_endl_printf
 
     cmp dword [icnt], 1
     jmp maininput
@@ -88,6 +90,9 @@ icnt dd 0 ; counter if # should print
 
 printf_cnt dd 0 ; used to print the content from this
 global_column dd 0 ; stores the current column
+fli dd 0 ; for loop count, for, for loops
+
+text db "LIGMA", 10, 0
 
 ; include containers
 %include "./src/u1.asm"
