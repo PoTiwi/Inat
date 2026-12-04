@@ -4,8 +4,8 @@ execute_on_next_input:
     ret
 
 _execute_on_os_begin:
-    ; mov esi, text
-    ; call printf
+    mov esi, "Knit "
+    call printf
     ret
 
 test_bs:

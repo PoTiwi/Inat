@@ -36,6 +36,7 @@ disincluded_endl_printf:
     mov byte [ebx], al
     add ebx, 2
     add dword [global_column], 2
+
     ret
 
 endl:

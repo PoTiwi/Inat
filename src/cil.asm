@@ -2,23 +2,28 @@
 
 ; Pencil Check
 cil_init:
-    mov al, [kal]
-    cmp al, 0x41
-    jne .ex
-
-    mov al, [kal+1]
-    cmp al, 0x42
+    cmp dword [kal], "PUTS"
     je puts
-    ret
 
-.ex:
+    jmp ex
+
+ex:
     mov dword [kac], 0
-    ret
+    call main
 
 puts:
+    cmp dword [kal+1], "UTS "
+    jne ex
+
+    mov esi, [kac]
+    mov byte [kal + esi], 0
     mov dword [kac], 0
 
-    add ebx, 2
-    mov byte [ebx], 'H'
+    lea esi, [kal + 5]
+    call printf
 
-    ret
+    mov esi, [kac]
+    mov byte [kal + esi], 0
+    mov dword [kac], 0
+
+    call ex
